@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VeloriaCraft ● NatureThemed SMP Server </title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+html{ scroll-behavior:smooth; }
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0c1a12;
+    color:white;
+}
+
+/* LOGO */
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo img{
+    width:60px;
+    height:60px;
+    object-fit:contain;
+}
+
+/* NAVBAR */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 80px;
+    background:rgba(0,0,0,0.6);
+    position:fixed;
+    width:100%;
+    z-index:1000;
+    backdrop-filter:blur(8px);
+}
+
+nav h1{
+    color:#4cff88;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.nav-center{
+    display:flex;
+    gap:40px;
+}
+
+.nav-center a{
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    letter-spacing:2px;
+    transition:0.3s;
+}
+
+.nav-center a:hover{
+    color:#4cff88;
+}
+
+/* ONLINE BOX */
+.online-box{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 16px;
+    background:rgba(0,255,120,0.1);
+    border:1px solid rgba(0,255,120,0.4);
+    border-radius:20px;
+    font-size:14px;
+    color:#4cff88;
+}
+
+.dot{
+    width:8px;
+    height:8px;
+    background:#4cff88;
+    border-radius:50%;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{ box-shadow:0 0 5px #4cff88; opacity:0.6; }
+    50%{ box-shadow:0 0 15px #4cff88; opacity:1; }
+    100%{ box-shadow:0 0 5px #4cff88; opacity:0.6; }
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+}
+
+.bg-video{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,50,25,0.7);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero h2{
+    font-size:80px;
+    font-weight:800;
+    letter-spacing:6px;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:22px;
+    opacity:0.9;
+}
+
+.btn{
+    margin-top:40px;
+    padding:15px 50px;
+    background:#2ecc71;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#27ae60;
+    transform:scale(1.1);
+    box-shadow:0 0 20px #2ecc71;
+}
+
+/* SECTION */
+.section{
+    padding:120px 80px;
+    background:#101f16;
+}
+
+.card{
+    background:#16261b;
+    padding:40px;
+    border-radius:20px;
+    display:flex;
+    gap:50px;
+    align-items:center;
+    box-shadow:0 0 40px rgba(0,255,120,0.1);
+}
+
+.card img{
+    width:400px;
+    border-radius:15px;
+}
+
+.card-content h3{
+    color:#4cff88;
+    margin-bottom:20px;
+    font-size:28px;
+}
+
+/* GALLERY */
+.gallery{
+    padding:120px 80px;
+    background:#0d1c14;
+}
+
+.gallery h2{
+    font-size:36px;
+    color:#4cff88;
+    margin-bottom:50px;
+    letter-spacing:3px;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+    gap:40px;
+}
+
+.gallery-card{
+    border-radius:20px;
+    overflow:hidden;
+    height:300px;
+}
+
+.gallery-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.4s;
+}
+
+.gallery-card:hover img{
+    transform:scale(1.1);
+}
+
+
+/* RULES */
+.rules{
+    padding:120px 80px;
+    background:#08150f;
+    text-align:center;
+}
+
+.rules h2{
+    font-size:36px;
+    color:#4cff88;
+    margin-bottom:50px;
+    letter-spacing:3px;
+}
+
+.rule-box{
+    background:#16261b;
+    padding:40px;
+    border-radius:20px;
+    max-width:800px;
+    margin:auto;
+    box-shadow:0 0 30px rgba(76,255,136,0.2);
+}
+
+.rule-box p{
+    margin:18px 0;
+    font-size:18px;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:40px;
+    background:#0a140d;
+    margin-top:50px;
+    opacity:0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <img src="logo.png">
+        <h1>VELORIA CRAFT</h1>
+    </div>
+
+    <div class="nav-center">
+        <a href="#gallery">GALLERY</a>
+        <a href="#rules">SSS</a>
+    </div>
+
+    <div class="online-box">
+        <span class="dot"></span>
+        Online: 165
+    </div>
+</nav>
+
+<section class="hero">
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="banner.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+    <div class="hero-content">
+        <h2>VELORIA CRAFT</h2>
+        <p>Doğanın Gücüyle Minecraft Deneyimini Yaşayın</p>
+        <button class="btn" onclick="startDownload()">PLAY NOW</button>
+    </div>
+</section>
+
+<section class="section">
+
+    <div class="card">
+        <img src="hax.jpg">
+        <div class="card-content">
+            <h3>SMP TÜM SUNUCULAR GÜNCELLEMESİ</h3>
+            <p>
+                Yepyeni, doğa temalı bir dünya, özel büyüler, zindan sistemi ve gelişmiş ticaret özellikleri artık yayında.
+            </p>
+        </div>
+    </div>
+
+    <br><br>
+
+    <div class="card">
+        <img src="hax2.jpg">
+        <div class="card-content">
+            <h3>ZİNDAN SİSTEMİ YAYINLANDI</h3>
+            <p>
+                Yeni zindan sistemimizde tehlikeli zindanları keşfedin, güçlü patronları yenin ve efsanevi ödüller kazanın.
+            </p>
+        </div>
+    </div>
+
+    <br><br>
+
+    <div class="card">
+        <img src="hax3.jpeg">
+        <div class="card-content">
+            <h3>YENİ EKONOMİ & TİCARETİ </h3>
+            <p>
+                Gelişmiş oyuncu takas sistemi, özel mağazalar, açık artırma evi ve dengeli ekonomi güncellemeleri artık kullanılabilir durumda.
+            </p>
+        </div>
+    </div>
+
+</section>
+<section class="gallery" id="gallery">
+  <div class="gallery-grid">
+    <div class="gallery-card">
+        <img src="hax.jpg">
+    </div>
+
+    <div class="gallery-card">
+        <img src="hax2.jpg">
+    </div>
+
+    <div class="gallery-card">
+        <img src="hax3.jpeg">
+    </div>
+</div>
+</section>
+
+<!-- RULES SECTION -->
+<section class="rules" id="rules">
+    <h2>GENEL SUNUCU KURALLARI</h2>
+    <div class="rule-box">
+        <p>1. Tüm oyunculara saygılı olun.</p>
+        <p>2. Hile (Xray, Cheat vb.) kesinlikle yasaktır.</p>
+        <p>3. Küfür ve hakaret yasaktır.</p>
+        <p>4. Spam yapmak yasaktır.</p>
+        <p>5. Reklam yapmak yasaktır.</p>
+        <p>6. Bug abuse yapanlar kalıcı ban alır.</p>
+        <p>7. Yetkililere karşı saygısızlık yasaktır.</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 Veloria Craft. All Rights Reserved.
+</footer>
+
+<script>
+function startDownload(){
+    alert("Launcher download will start soon.");
+}
+</script>
+
+</body>
+</html>
